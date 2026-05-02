@@ -1,0 +1,126 @@
+Build a modern, responsive business website UI for a dental clinic named:
+
+“Smiles Dental Clinic”
+
+Use a clean, medical-grade design with soft modern UI and subtle 3D interactions.
+
+📍 Business Details (MUST USE)
+Clinic Name: Smiles Dental Clinic
+Location: Dwaraka Nagar, Visakhapatnam
+Address: Eshwar Palace, 1st Lane, near Sangam Sarat Theatre
+Timings:
+Morning: 9:30 AM – 1:30 PM
+Evening: 4:00 PM – 8:30 PM
+Contact: Phone + WhatsApp CTA
+Category: Dental Clinic / Orthodontist
+Experience: 20+ years in dental care
+🏥 About Clinic (CONTENT DATA)
+
+Use this as content:
+
+Smiles Dental Clinic is a trusted dental care center known for its patient-centric approach, advanced technology, and high-quality treatments. The clinic provides preventive, cosmetic, and restorative dentistry with a focus on comfort and precision.
+
+🦷 Services (MUST INCLUDE)
+Root Canal Treatment (RCT)
+Dental Implants
+Cosmetic Dentistry (Smile Makeover, Whitening)
+Teeth Cleaning & Scaling
+Braces / Orthodontics
+Pediatric Dentistry
+Tooth Extraction
+Gum Treatment
+🎨 UI DESIGN SYSTEM
+
+Use logo-based palette (same as earlier):
+
+Primary: teal / blue-green
+Secondary: white / light grey
+Accent: soft pink
+Typography: modern sans-serif
+
+Design style:
+
+Clean, minimal, medical UI
+Rounded corners (16–20px)
+Soft shadows
+Glassmorphism navbar
+🧊 3D + INTERACTION REQUIREMENTS
+Hero section must include:
+3D tooth element (inspired from logo)
+Floating animation
+Mouse-based tilt interaction
+Add depth layers:
+Gradient mesh background
+Floating shapes
+Service cards:
+3D tilt on hover
+Elevation shadow
+Buttons:
+Press depth animation
+Glow hover effect
+🎬 ANIMATION SYSTEM
+Page load:
+Fade + scale entrance
+Scroll:
+Sections slide-up reveal
+Staggered card animations
+Hover:
+Scale (1 → 1.05)
+Shadow lift
+🧩 WEBSITE STRUCTURE
+1. Hero Section
+Headline: “Your Smile, Our Priority”
+Subtext: dental care tagline
+CTA:
+Book Appointment
+Call Now
+Right side:
+Interactive 3D tooth
+2. About Section
+Clinic description
+Highlight:
+Experience
+Patient care
+Technology
+3. Services Section
+Grid layout (cards)
+Each card:
+Icon
+Title
+Short description
+Hover animation
+4. Testimonials
+Use:
+Patient satisfaction
+Friendly doctors
+Add star rating UI
+5. Gallery
+Before / After dental work
+Clinic interior
+6. Contact Section
+Form:
+Name
+Phone
+Message
+Map embed
+Address display
+📍 Location
+
+Smiles Dental Clinic
+
+4.8
+•
+Dental clinic
+•
+Open
+⚡ UX & CONVERSION
+Strong CTA buttons in every section
+Highlight:
+“Free Consultation”
+“Same Day Appointment”
+Add WhatsApp floating button
+📦 OUTPUT EXPECTATION
+React JSX component-based UI
+Tailwind CSS styling
+Animation-ready structure
+Clean, reusable components
