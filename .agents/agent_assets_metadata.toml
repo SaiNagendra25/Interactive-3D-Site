@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "1-CJNGXhFxDMrHdo2b92l"
+uri = "file://attached_assets/generated_images/service_rct.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2VwCHc-u9-T28oM5Qs0LW"
+uri = "file://attached_assets/generated_images/service_implants.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "OQwccfGnqUmH8kGwwPDQi"
+uri = "file://attached_assets/generated_images/service_cosmetic.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "PCTD20OlZR_8JdVFgAoyD"
+uri = "file://attached_assets/generated_images/service_cleaning.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "NmJKtbVCN3birM-D97gp9"
+uri = "file://attached_assets/generated_images/service_braces.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ho2ATZEFhK67pcWecnYSD"
+uri = "file://attached_assets/generated_images/service_pediatric.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "3xarfCsP5sttoE49_xzVw"
+uri = "file://attached_assets/generated_images/service_extraction.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "6_9SXYAr8m-4pGjHWkC9E"
+uri = "file://attached_assets/generated_images/service_gum.png"
+type = "image"
+title = "generated_image"

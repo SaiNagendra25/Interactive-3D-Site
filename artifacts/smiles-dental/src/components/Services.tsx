@@ -1,80 +1,36 @@
 import { useRef, useState } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+
+import imgRct from "@assets/generated_images/service_rct.png";
+import imgImplants from "@assets/generated_images/service_implants.png";
+import imgCosmetic from "@assets/generated_images/service_cosmetic.png";
+import imgCleaning from "@assets/generated_images/service_cleaning.png";
+import imgBraces from "@assets/generated_images/service_braces.png";
+import imgPediatric from "@assets/generated_images/service_pediatric.png";
+import imgExtraction from "@assets/generated_images/service_extraction.png";
+import imgGum from "@assets/generated_images/service_gum.png";
 
 const services = [
-  {
-    num: "01",
-    title: "Root Canal Treatment",
-    short: "RCT",
-    desc: "Painless, precision-guided endodontics to save your natural tooth — same-day relief.",
-    tag: "Restorative",
-  },
-  {
-    num: "02",
-    title: "Dental Implants",
-    short: "Implants",
-    desc: "Titanium-grade permanent replacements that look, feel, and function like real teeth.",
-    tag: "Surgical",
-  },
-  {
-    num: "03",
-    title: "Cosmetic Dentistry",
-    short: "Smile Design",
-    desc: "Full smile makeovers, professional whitening, veneers — crafted for your face.",
-    tag: "Aesthetic",
-  },
-  {
-    num: "04",
-    title: "Cleaning & Scaling",
-    short: "Prophylaxis",
-    desc: "Deep-clean technology that removes plaque, tartar, and restores your gum line.",
-    tag: "Preventive",
-  },
-  {
-    num: "05",
-    title: "Braces & Orthodontics",
-    short: "Alignment",
-    desc: "Traditional braces and clear aligners for a perfectly straight, confident smile.",
-    tag: "Orthodontic",
-  },
-  {
-    num: "06",
-    title: "Pediatric Dentistry",
-    short: "Kids Care",
-    desc: "Gentle, playful care designed to make children feel safe from the very first visit.",
-    tag: "Paediatric",
-  },
-  {
-    num: "07",
-    title: "Tooth Extraction",
-    short: "Oral Surgery",
-    desc: "Minimally invasive extraction with comfort-first protocols and fast recovery.",
-    tag: "Surgical",
-  },
-  {
-    num: "08",
-    title: "Gum Treatment",
-    short: "Periodontics",
-    desc: "Advanced periodontal therapy to reverse gum disease and protect bone health.",
-    tag: "Periodontic",
-  },
+  { num: "01", title: "Root Canal Treatment", tag: "Restorative", desc: "Painless, precision-guided endodontics to save your natural tooth — same-day relief.", img: imgRct },
+  { num: "02", title: "Dental Implants",       tag: "Surgical",    desc: "Titanium-grade permanent replacements that look, feel, and function like real teeth.", img: imgImplants },
+  { num: "03", title: "Cosmetic Dentistry",    tag: "Aesthetic",   desc: "Full smile makeovers, professional whitening, veneers — crafted for your face.", img: imgCosmetic },
+  { num: "04", title: "Cleaning & Scaling",    tag: "Preventive",  desc: "Deep-clean technology that removes plaque, tartar, and restores your gum line.", img: imgCleaning },
+  { num: "05", title: "Braces & Orthodontics", tag: "Orthodontic", desc: "Traditional braces and clear aligners for a perfectly straight, confident smile.", img: imgBraces },
+  { num: "06", title: "Pediatric Dentistry",   tag: "Paediatric",  desc: "Gentle, playful care designed to make children feel safe from the very first visit.", img: imgPediatric },
+  { num: "07", title: "Tooth Extraction",      tag: "Surgical",    desc: "Minimally invasive extraction with comfort-first protocols and fast recovery.", img: imgExtraction },
+  { num: "08", title: "Gum Treatment",         tag: "Periodontic", desc: "Advanced periodontal therapy to reverse gum disease and protect bone health.", img: imgGum },
 ];
 
 function SplitReveal({ text, inView, delay = 0 }: { text: string; inView: boolean; delay?: number }) {
-  const words = text.split(" ");
   return (
-    <span className="flex flex-wrap gap-x-[0.28em] overflow-hidden">
-      {words.map((word, wi) => (
+    <span className="flex flex-wrap gap-x-[0.25em] overflow-hidden">
+      {text.split(" ").map((word, wi) => (
         <span key={wi} className="overflow-hidden inline-block">
           <motion.span
             className="inline-block"
             initial={{ y: "110%", opacity: 0 }}
             animate={inView ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
-            transition={{
-              duration: 0.72,
-              ease: [0.16, 1, 0.3, 1],
-              delay: delay + wi * 0.055,
-            }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: delay + wi * 0.06 }}
           >
             {word}
           </motion.span>
@@ -86,119 +42,133 @@ function SplitReveal({ text, inView, delay = 0 }: { text: string; inView: boolea
 
 function ServiceRow({ service, index }: { service: typeof services[0]; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
   const [hovered, setHovered] = useState(false);
+
+  const isEven = index % 2 === 0;
 
   return (
     <div ref={ref}>
-      {/* top divider */}
+      {/* Divider */}
       <motion.div
         initial={{ scaleX: 0 }}
         animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: index * 0.04 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
         className="h-px bg-foreground/10 origin-left"
       />
 
       <motion.div
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="relative grid grid-cols-[3rem_1fr_auto] md:grid-cols-[4rem_1fr_9rem_11rem] items-center gap-6 md:gap-10 py-7 md:py-8 cursor-default group"
+        className={`relative flex flex-col md:flex-row items-stretch gap-0 py-10 md:py-0 group cursor-default ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`}
         data-testid={`service-row-${index}`}
       >
-        {/* hover fill */}
+        {/* Hover fill */}
         <motion.div
-          className="absolute inset-0 bg-primary/[0.04] rounded-xl pointer-events-none"
-          initial={{ opacity: 0 }}
+          className="absolute inset-0 bg-primary/[0.03] pointer-events-none rounded-xl"
           animate={{ opacity: hovered ? 1 : 0 }}
           transition={{ duration: 0.3 }}
         />
 
-        {/* number */}
-        <div className="overflow-hidden">
-          <motion.span
-            initial={{ opacity: 0, x: -10 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: index * 0.05 + 0.1 }}
-            className="block text-xs font-mono text-muted-foreground/50 tracking-widest"
-          >
-            {service.num}
-          </motion.span>
-        </div>
+        {/* ── TEXT SIDE ─────────────────────────────────────── */}
+        <div className={`flex-1 flex flex-col justify-center px-2 md:px-6 py-6 md:py-10 ${isEven ? "md:pr-10" : "md:pl-10"}`}>
+          {/* number + tag row */}
+          <div className="flex items-center gap-3 mb-4 overflow-hidden">
+            <motion.span
+              initial={{ opacity: 0, x: -8 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="text-xs font-mono text-muted-foreground/40 tracking-widest"
+            >
+              {service.num}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={inView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.4, delay: 0.14 }}
+              className="text-[10px] font-semibold tracking-[0.22em] uppercase text-primary/70 border border-primary/25 rounded-full px-2.5 py-0.5"
+            >
+              {service.tag}
+            </motion.span>
+          </div>
 
-        {/* title + desc */}
-        <div>
-          <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground leading-none tracking-tight">
-            <SplitReveal text={service.title} inView={inView} delay={index * 0.04 + 0.05} />
+          {/* Title */}
+          <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground tracking-tight leading-[1.05] mb-4">
+            <SplitReveal text={service.title} inView={inView} delay={0.1} />
           </h3>
-          <motion.p
-            initial={{ opacity: 0, y: 6 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: index * 0.05 + 0.35 }}
-            className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-lg hidden md:block"
-          >
-            {service.desc}
-          </motion.p>
-        </div>
 
-        {/* tag — desktop */}
-        <div className="hidden md:block overflow-hidden">
-          <motion.span
-            initial={{ opacity: 0, y: 8 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.45, delay: index * 0.05 + 0.25 }}
-            className="inline-block text-[11px] font-medium tracking-widest uppercase text-primary/70 border border-primary/20 rounded-full px-3 py-1"
-          >
-            {service.tag}
-          </motion.span>
-        </div>
+          {/* Description */}
+          <div className="overflow-hidden">
+            <motion.p
+              initial={{ y: 16, opacity: 0 }}
+              animate={inView ? { y: 0, opacity: 1 } : {}}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.32 }}
+              className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-sm"
+            >
+              {service.desc}
+            </motion.p>
+          </div>
 
-        {/* arrow — desktop */}
-        <div className="hidden md:flex justify-end overflow-hidden">
-          <motion.span
-            initial={{ opacity: 0, x: 10 }}
+          {/* Arrow */}
+          <motion.div
+            initial={{ opacity: 0, x: -6 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.45, delay: index * 0.05 + 0.3 }}
-            className="text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 text-lg"
+            transition={{ duration: 0.4, delay: 0.42 }}
+            className="mt-6"
           >
-            →
-          </motion.span>
+            <span className="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-primary/50 group-hover:text-primary transition-colors duration-300">
+              Learn more
+              <motion.span
+                animate={{ x: hovered ? 4 : 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                →
+              </motion.span>
+            </span>
+          </motion.div>
         </div>
 
-        {/* mobile tag */}
-        <span className="md:hidden text-[10px] font-medium tracking-widest uppercase text-primary/60 text-right self-start pt-1">
-          {service.tag}
-        </span>
+        {/* ── IMAGE SIDE ────────────────────────────────────── */}
+        <div className="flex-1 relative overflow-hidden md:my-6 h-56 md:h-auto min-h-[220px] md:min-h-[280px] rounded-2xl">
+          {/* Clip-path wipe reveal */}
+          <motion.div
+            className="absolute inset-0 bg-background z-10 pointer-events-none origin-left"
+            initial={{ scaleX: 1 }}
+            animate={inView ? { scaleX: 0 } : { scaleX: 1 }}
+            transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.15 }}
+          />
+
+          {/* Image */}
+          <motion.img
+            src={service.img}
+            alt={service.title}
+            className="w-full h-full object-cover rounded-2xl"
+            initial={{ scale: 1.08 }}
+            animate={inView ? { scale: 1 } : { scale: 1.08 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+          />
+
+          {/* Subtle teal overlay on hover */}
+          <motion.div
+            className="absolute inset-0 rounded-2xl bg-primary/10 pointer-events-none"
+            animate={{ opacity: hovered ? 1 : 0 }}
+            transition={{ duration: 0.3 }}
+          />
+        </div>
       </motion.div>
     </div>
   );
 }
 
 export function Services() {
-  const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const headingInView = useInView(headingRef, { once: true, margin: "-60px" });
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "6%"]);
-
   return (
-    <section
-      ref={sectionRef}
-      id="services"
-      className="relative py-24 md:py-32 overflow-hidden"
-      data-testid="section-services"
-    >
-      {/* Subtle parallax tint */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-primary/[0.03] to-background pointer-events-none"
-      />
-
+    <section id="services" className="relative py-24 md:py-32 bg-background" data-testid="section-services">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        {/* Section heading */}
+
+        {/* Heading */}
         <div ref={headingRef} className="mb-16 md:mb-20">
           <div className="overflow-hidden mb-3">
             <motion.p
@@ -232,12 +202,11 @@ export function Services() {
           </div>
         </div>
 
-        {/* Service rows */}
+        {/* Rows */}
         <div>
           {services.map((service, index) => (
             <ServiceRow key={index} service={service} index={index} />
           ))}
-          {/* bottom rule */}
           <div className="h-px bg-foreground/10" />
         </div>
       </div>
